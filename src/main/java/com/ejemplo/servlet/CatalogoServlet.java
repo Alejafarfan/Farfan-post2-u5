@@ -8,7 +8,7 @@ import java.io.IOException;
 import java.util.*;
 import java.util.stream.Collectors;
 
-@WebServlet("/catalogo")
+@WebServlet(urlPatterns = "/catalogo", loadOnStartup = 1)
 public class CatalogoServlet extends HttpServlet {
 
     private List<Producto> catalogo;
@@ -23,6 +23,7 @@ public class CatalogoServlet extends HttpServlet {
                 new Producto(5, "Audifonos Sony",   "Audio",        180000, 15),
                 new Producto(6, "Webcam HD",        "Perifericos",  95000,  12)
         ));
+        getServletContext().setAttribute("catalogoServlet", this);
     }
 
     // Metodo público para que CarritoServlet pueda acceder al catálogo
